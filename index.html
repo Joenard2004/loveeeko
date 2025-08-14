@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Message For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Merriweather&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg-gradient: linear-gradient(135deg, #FEF9E7, #FFEFD5);
+        --text-color: #3D2B1F;
+        --sunflower-center: #5C4033;
+        --sunflower-petal: #FFC300;
+        --tulip-red: #E74C3C;
+        --tulip-pink: #E57373;
+        --stem-color: #2E8B57;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: var(--bg-gradient);
+        font-family: 'Merriweather', serif;
+        overflow: hidden;
+    }
+
+    .card {
+        text-align: center;
+        position: relative;
+        padding: 40px;
+        animation: fadeInCard 2s ease-in-out;
+        max-width: 800px;
+    }
+
+    h1 {
+        font-family: 'Dancing Script', cursive;
+        font-size: 4rem;
+        color: var(--text-color);
+        margin: 0;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        animation: popInText 1.5s 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+        transform: scale(0);
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin-top: 10px;
+        color: #b33b3b;
+        animation: fadeInCard 2s ease-in-out 1s forwards;
+    }
+
+    /* Pictures */
+    .photo {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        opacity: 0;
+        animation: fadeInPhoto 2s ease-in-out forwards;
+    }
+
+    #photo1 {
+        top: 50%;
+        left: -180px;
+        transform: translateY(-50%) rotate(-5deg);
+        animation-delay: 1.5s;
+    }
+
+    #photo2 {
+        top: 50%;
+        right: -250px;
+        transform: translateY(-50%) rotate(5deg);
+        animation-delay: 1.8s;
+    }
+
+    /* Flowers */
+    .flower {
+        position: absolute;
+        transform-origin: bottom center;
+    }
+
+    .sunflower {
+        width: 120px;
+        height: 120px;
+        animation: growFlower 2s 0.8s ease-out forwards;
+        transform: scale(0);
+    }
+
+    .sunflower .center {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        background: var(--sunflower-center);
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .sunflower .petal {
+        position: absolute;
+        width: 30px;
+        height: 50px;
+        background: var(--sunflower-petal);
+        border-radius: 50% 50% 0 0;
+        top: 50%;
+        left: 50%;
+        transform-origin: bottom center;
+        margin-left: -15px;
+        margin-top: -50px;
+    }
+
+    .petal:nth-of-type(1) { transform: rotate(0deg) translateY(-30px); }
+    .petal:nth-of-type(2) { transform: rotate(30deg) translateY(-30px); }
+    .petal:nth-of-type(3) { transform: rotate(60deg) translateY(-30px); }
+    .petal:nth-of-type(4) { transform: rotate(90deg) translateY(-30px); }
+    .petal:nth-of-type(5) { transform: rotate(120deg) translateY(-30px); }
+    .petal:nth-of-type(6) { transform: rotate(150deg) translateY(-30px); }
+    .petal:nth-of-type(7) { transform: rotate(180deg) translateY(-30px); }
+    .petal:nth-of-type(8) { transform: rotate(210deg) translateY(-30px); }
+    .petal:nth-of-type(9) { transform: rotate(240deg) translateY(-30px); }
+    .petal:nth-of-type(10) { transform: rotate(270deg) translateY(-30px); }
+    .petal:nth-of-type(11) { transform: rotate(300deg) translateY(-30px); }
+    .petal:nth-of-type(12) { transform: rotate(330deg) translateY(-30px); }
+
+    .tulip {
+        width: 80px;
+        height: 150px;
+        animation: growFlower 2s 1.2s ease-out forwards;
+        transform: scale(0);
+    }
+
+    .tulip .stem {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 8px;
+        height: 100px;
+        background: var(--stem-color);
+        transform: translateX(-50%);
+        border-radius: 4px;
+    }
+
+    .tulip .head {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 70px;
+    }
+
+    .tulip .petal-t {
+        position: absolute;
+        bottom: 0;
+        width: 30px;
+        height: 60px;
+        background: var(--tulip-red);
+        border-radius: 50% 50% 0 0;
+    }
+
+    .tulip .petal-t:nth-child(1) {
+        left: 0;
+        transform: rotate(-20deg);
+        background: var(--tulip-pink);
+    }
+    .tulip .petal-t:nth-child(2) {
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        height: 70px;
+    }
+    .tulip .petal-t:nth-child(3) {
+        right: 0;
+        transform: rotate(20deg);
+        background: var(--tulip-pink);
+    }
+
+    /* Position flowers */
+    #sunflower-1 { top: -50px; left: -80px; }
+    #sunflower-2 { bottom: -60px; right: -70px; }
+    #tulip-1 { bottom: -40px; left: 20px; transform: rotate(-15deg) scale(0); }
+    #tulip-2 { top: -30px; right: 10px; transform: rotate(20deg) scale(0); }
+
+    /* Animations */
+    @keyframes fadeInCard {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes popInText {
+        from { transform: scale(0); }
+        to { transform: scale(1); }
+    }
+
+    @keyframes growFlower {
+        from { transform: scale(0) rotate(0deg); }
+        to { transform: scale(1) rotate(var(--final-rotation, 0deg)); }
+    }
+
+    @keyframes fadeInPhoto {
+        from { opacity: 0; transform: scale(0.8) rotate(var(--photo-rotation, 0deg)); }
+        to { opacity: 1; transform: scale(1) rotate(var(--photo-rotation, 0deg)); }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>You're the most beautiful girlfriend Loveyyyy </h1>
+    <h2>ILOVEEEEEEEYOUUUUUSOOOOOOMUCHHHHHH</h2>
+
+    <!-- Pictures -->
+    <!-- Pictures -->
+    <img src="loveyyy.png" alt="Photo 1" class="photo" id="photo1">
+    <img src="gandaaaa.png" alt="Photo 2" class="photo" id="photo2">
+
+    <!-- Flowers -->
+    <div class="flower sunflower" id="sunflower-1">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+
+    <div class="flower tulip" id="tulip-1" style="--final-rotation: -15deg;">
+        <div class="stem"></div>
+        <div class="head"><div class="petal-t"></div><div class="petal-t"></div><div class="petal-t"></div></div>
+    </div>
+
+    <div class="flower tulip" id="tulip-2" style="--final-rotation: 20deg;">
+        <div class="stem"></div>
+        <div class="head"><div class="petal-t"></div><div class="petal-t"></div><div class="petal-t"></div></div>
+    </div>
+
+    <div class="flower sunflower" id="sunflower-2">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+</div>
+
+</body>
+</html>
